@@ -3,7 +3,7 @@ using System.Threading;
 
 using CancellationTokenSource cts = new CancellationTokenSource();
 
-Console.WriteLine("Загружается... Для отмены нажмите ESC.");
+Console.WriteLine("Loading... Press ESC to cancel.");
 
 ThreadPool.QueueUserWorkItem(_ => LoadProcess(cts.Token));
 
@@ -28,7 +28,7 @@ static void LoadProcess(CancellationToken token)
     {
         if (token.IsCancellationRequested)
         {
-            Console.WriteLine("Загрузка отменена!");
+            Console.WriteLine("Loading cancelled!");
             return;
         }
 
@@ -36,7 +36,7 @@ static void LoadProcess(CancellationToken token)
 
         if (progress == total)
         {
-            Console.WriteLine("Загрузка завершена!");
+            Console.WriteLine("Loading completed!");
             return;
         }
 
